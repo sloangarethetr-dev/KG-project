@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>凯歌的待办清单</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app__header">
+        <h1>🐾 凯歌的待办清单</h1>
+        <p>专注今天，把重要的事情做完。</p>
+      </header>
+
+      <form id="todo-form" class="todo-form" autocomplete="off">
+        <input
+          id="todo-input"
+          type="text"
+          placeholder="今天要做什么？"
+          aria-label="任务内容"
+          maxlength="120"
+          required
+        />
+        <select id="todo-priority" aria-label="任务优先级">
+          <option value="high">高优先级</option>
+          <option value="medium" selected>中优先级</option>
+          <option value="low">低优先级</option>
+        </select>
+        <button type="submit">➕ 添加任务</button>
+      </form>
+
+      <section class="stats" aria-live="polite">
+        <div class="stats__count">未完成：<strong id="pending-count">0</strong></div>
+        <div class="stats__count">已完成：<strong id="completed-count">0</strong></div>
+        <div class="stats__actions">
+          <button id="clear-completed" type="button" class="clear-btn">清空已完成</button>
+          <button id="clear-all" type="button" class="clear-all-btn">全部清空</button>
+        </div>
+      </section>
+
+      <p id="empty-state" class="empty-state">🌟 当前没有任务，快添加一个开始今天吧！</p>
+      <ul id="todo-list" class="todo-list" aria-label="待办任务列表"></ul>
+    </main>
+
+    <template id="todo-item-template">
+      <li class="todo-item">
+        <label class="todo-item__label">
+          <input type="checkbox" class="todo-item__checkbox" />
+          <span class="todo-item__text"></span>
+        </label>
+        <span class="todo-item__priority"></span>
+        <div class="todo-item__actions">
+          <button type="button" class="todo-item__edit" aria-label="编辑任务">编辑</button>
+          <button type="button" class="todo-item__delete" aria-label="删除任务">删除</button>
+        </div>
+      </li>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
