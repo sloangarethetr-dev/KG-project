@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>三层商场 V14</title><link rel="stylesheet" href="style.css"></head><body>
+<div class="game">
+  <header class="hud">
+    <div class="brand px"><div class="brand-mark"></div><div><h1>三层商场</h1><p>摆店、配人、开业。</p></div></div>
+    <div class="hud-stat px"><span>资金</span><b id="cash">¥0</b></div>
+    <div class="hud-stat px"><span>本月目标</span><b id="target">¥0</b></div>
+    <div class="hud-stat px"><span>月份</span><b>第<span id="month">1</span>月</b></div>
+    <div class="hud-stat px"><span>信誉</span><b id="reputation">♥♥♥</b></div>
+    <div class="hud-stat px"><span>最高纪录</span><b id="best">0</b><small>个月</small></div>
+  </header>
+
+  <section class="month-strip px">
+    <div><strong id="monthTitle">第1月 · 春日开学季</strong><span id="monthHint">学生与情侣更愿意出门。</span></div>
+    <button class="event-chip" id="eventChip">选择本月活动</button>
+  </section>
+
+  <section class="mall-shell px">
+    <div class="goalbar">
+      <div><div class="goal-title"><span>本月营业额</span><strong><span id="score">0</span> / <span id="scoreTarget">30</span></strong></div><div class="progress"><i id="scoreBar"></i></div></div>
+      <div class="season"><span>当前季节</span><b id="seasonName">🌱 春季</b><small id="seasonEffect">学生、情侣客流更活跃</small></div>
+    </div>
+    <div class="mall-building" id="mallBuilding">
+      <div class="customers" id="customers"></div>
+      <div class="floor" data-floor="3"><div class="floor-head"><div class="floor-title"><b>3F</b><span>目的消费</span></div><div class="manager-slot empty" data-manager="2"></div></div><div class="slot" data-pos="8"></div><div class="slot" data-pos="9"></div><div class="slot" data-pos="10"></div><div class="slot" data-pos="11"></div></div>
+      <div class="floor" data-floor="2"><div class="floor-head"><div class="floor-title"><b>2F</b><span>连锁转化</span></div><div class="manager-slot empty" data-manager="1"></div></div><div class="slot" data-pos="4"></div><div class="slot" data-pos="5"></div><div class="slot" data-pos="6"></div><div class="slot" data-pos="7"></div></div>
+      <div class="floor" data-floor="1"><div class="floor-head"><div class="floor-title"><b>1F</b><span>自然客流</span></div><div class="manager-slot empty" data-manager="0"></div></div><div class="slot" data-pos="0"></div><div class="slot" data-pos="1"></div><div class="slot" data-pos="2"></div><div class="slot" data-pos="3"></div></div>
+    </div>
+  </section>
+
+  <section class="actions px">
+    <button class="action build" id="buildBtn">随机建设</button>
+    <button class="action market" id="marketBtn">人才市场</button>
+    <button class="action operate" id="operateBtn">开始营业</button>
+  </section>
+</div>
+
+<div class="overlay" id="shopOverlay"><div class="modal"><div id="shopDetail"></div><div class="modal-actions"><button class="btn red" id="demolishBtn">拆除</button><button class="btn" id="closeShopBtn">关闭</button></div></div></div>
+<div class="overlay" id="choiceOverlay"><div class="modal"><h2 id="choiceTitle">选择发展方向</h2><p id="choiceDesc"></p><div class="choice-grid" id="choiceGrid"></div></div></div>
+<div class="overlay" id="marketOverlay"><div class="modal market-modal"><div class="market-top"><div><h2>人才市场</h2><p>五名候选人，每次刷新都会换一批。</p></div><div class="market-controls"><button class="btn lock-button" id="lockMarketBtn" aria-label="锁定人才市场" title="锁定人才市场"><span class="lock-glyph"></span></button><button class="btn" id="refreshMarketBtn">刷新</button><button class="btn" id="closeMarketBtn">关闭</button></div></div><div class="market-bench" id="marketBench"></div><div class="market-grid" id="marketGrid"></div></div></div>
+<div class="overlay" id="activityOverlay"><div class="modal"><h2>本月活动</h2><p>活动会直接带来一批顾客。活动办得成功，之后仍可能再次见到他们。</p><div class="activity-grid" id="activityGrid"></div><div class="modal-actions"><button class="btn secondary" id="skipActivityBtn">本月不办</button><button class="btn" id="closeActivityBtn">关闭</button></div></div></div>
+<div class="overlay" id="prepOverlay"><div class="modal"><h2>营业准备</h2><div class="prep"><div><h3>本月经营方式</h3><div class="plans" id="planGrid"></div></div><div class="forecast" id="forecastBox"></div></div><div class="modal-actions"><button class="btn secondary" id="cancelOperateBtn">返回调整</button><button class="btn green" id="confirmOperateBtn">确认营业</button></div></div></div>
+<div class="overlay" id="resultOverlay"><div class="modal"><h2>本月结算</h2><div id="resultContent"></div><div class="modal-actions"><button class="btn secondary" id="retryBtn">调整后重试</button><button class="btn green" id="nextBtn">进入下个月</button><button class="btn red" id="restartBtn">重新开始</button></div></div></div>
+<div class="overlay" id="introOverlay"><div class="modal"><h2>商场开张</h2><p>随机建设店铺，拖动调整位置；把同等级、同大类店铺拖到一起即可二合。安排好员工后，开始营业。</p><div class="modal-actions"><button class="btn green" id="startBtn">开始经营</button></div></div></div>
+<div class="live" id="live"><b id="liveProgress">营业 0%</b><div class="live-log" id="liveLog">顾客正在进入商场……</div><div class="live-money" id="liveMoney">¥0</div></div>
+<div class="toast" id="toast"></div>
+<script src="game-a.js"></script><script src="game-b.js"></script></body></html>
